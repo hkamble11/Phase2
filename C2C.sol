@@ -19,7 +19,10 @@ contract second{
 }
 
 contract third {
-    second s = new second();
+   second s;
+   constructor(address _address) {
+        s = second(_address);
+   }
     function g() public view returns (string memory) {
         return s.get();
     }
